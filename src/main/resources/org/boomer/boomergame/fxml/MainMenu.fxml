@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="540.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.boomer.boomergame.screens.lobby.MainMenu">
+   <children>
+      <Pane layoutX="275.0" layoutY="288.0" prefHeight="200.0" prefWidth="411.0" style="-fx-border-color: #C0C0C0; -fx-border-width: 2; -fx-border-style: solid; -fx-border-radius: 16; -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, white, orange); -fx-background-radius: 16;">
+         <children>
+            <Pane layoutX="59.0" layoutY="36.0" prefHeight="127.0" prefWidth="301.0" style="-fx-background-color: #808080;">
+               <children>
+                  <Label layoutX="44.0" layoutY="72.0" style="-fx-border-color: #C0C0C0; -fx-border-width: 1; -fx-border-style: solid; -fx-border-radius: 2; -fx-background-color: #066ab9; -fx-padding: 4 10;" text="MẬT KHẨU" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="44.0" layoutY="33.0" prefHeight="23.0" prefWidth="87.0" style="-fx-border-color: #C0C0C0; -fx-border-width: 1; -fx-border-style: solid; -fx-border-radius: 2; -fx-background-color: #066ab9; -fx-padding: 4 10;" text="NHÂN VẬT" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="usernameField" layoutX="137.0" layoutY="33.0" prefHeight="25.0" prefWidth="105.0" />
+                  <PasswordField fx:id="passwordField" layoutX="137.0" layoutY="73.0" prefHeight="25.0" prefWidth="105.0" />
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="375.0" layoutY="496.0" prefHeight="23.0" prefWidth="105.0" style="-fx-border-color: #C0C0C0; -fx-border-width: 1; -fx-border-style: solid; -fx-border-radius: 2; -fx-background-color: #066ab9; -fx-padding: 2 10;-fx-cursor: hand;" text="ĐĂNG KÝ" textFill="WHITE" onMouseClicked="#onRegister">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="480.0" layoutY="496.0" prefHeight="23.0" prefWidth="105.0" style="-fx-border-color: #C0C0C0; -fx-border-width: 1; -fx-border-style: solid; -fx-border-radius: 2; -fx-background-color: #066ab9; -fx-padding: 2 10;-fx-cursor: hand;" text="ĐĂNG NHẬP" textFill="WHITE" onMouseClicked="#onLogin">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>
