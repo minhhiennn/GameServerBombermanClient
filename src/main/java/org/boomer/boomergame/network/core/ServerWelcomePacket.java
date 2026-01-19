@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public record ServerWelcomePacket(
         int playerId,
-        int roomId,
+        String roomCode,
         String playerName,
         long serverTime,
         int startX,

@@ -8,6 +8,7 @@ public record GameStatePacket(
         List<PlayerState> players,
         List<BombState> bombs,
         List<ExplosionState> explosions,
-        List<ItemState> items
+        List<ItemState> items,
+        List<MapChange> mapChanges  // Map updates (destroyed walls, cleared bombs, etc.)
 ) implements Serializable {
 }

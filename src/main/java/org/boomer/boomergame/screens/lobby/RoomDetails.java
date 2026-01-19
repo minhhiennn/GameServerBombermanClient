@@ -11,12 +11,16 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import org.boomer.boomergame.Main;
+import org.boomer.boomergame.core.GameStage;
 import org.boomer.boomergame.helpers.ResourceLoader;
 import org.boomer.boomergame.network.GameWebSocketClient;
 import org.boomer.boomergame.network.HttpClient;
+import org.boomer.boomergame.network.NetworkClient;
+import org.boomer.boomergame.network.core.ClientHelloPacket;
 import org.boomer.boomergame.network.message.BaseMessage;
 import org.boomer.boomergame.network.message.RoomJoinMessage;
 import org.boomer.boomergame.network.message.RoomLeaveMessage;
+import org.boomer.boomergame.network.message.RoomStartMessage;
 import org.boomer.boomergame.objects.lobby.logic.PlayerDetailsObject;
 import org.boomer.boomergame.objects.lobby.logic.RoomDetailsObject;
 import org.boomer.boomergame.objects.lobby.logic.RoomPlayerRole;
@@ -126,7 +130,30 @@ public class RoomDetails implements Screen, Initializable {
 
             if (base == null || base.getType() == null) return;
 
+            System.out.println("Received room update: " + base.getType());
+
             switch (base.getType()) {
+                case START -> {
+                    RoomStartMessage msg = gson.fromJson(json, RoomStartMessage.class);
+
+                    Platform.runLater(() -> {
+                        try {
+                            System.out.println("Starting game, connecting to game server...");
+                            clearSocketListener();
+                            // navigate to game screen
+                            Main.root.getChildren().clear();
+                            GameStage gameStage = new GameStage();
+                            NetworkClient nc = new NetworkClient(gameStage);
+                            gameStage.setNetworkClient(nc);
+                            nc.connect(msg.getGameServerHost(), msg.getGameServerPort());
+                            nc.send(new ClientHelloPacket("1.0", SessionUser.getUser().getUsername(), msg.getRoomCode()));
+                        } catch (IOException e) {
+                            System.out.println(e.getMessage());
+                            e.printStackTrace();
+                        }
+                    });
+                }
+
                 case JOIN -> {
                     RoomJoinMessage msg = gson.fromJson(json, RoomJoinMessage.class);
 
@@ -181,7 +208,9 @@ public class RoomDetails implements Screen, Initializable {
         }
     }
 
-    public void onStartGame(MouseEvent event) {
+    public void onStartGame(MouseEvent event) throws IOException {
+        // TODO: implement start game
+        HttpClient.post("/api/room/start", "\"" + roomCode + "\"");
     }
 
     public void onExit(MouseEvent event) {

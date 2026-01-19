@@ -5,6 +5,7 @@ module org.boomer.boomergame {
     requires org.kordamp.bootstrapfx.core;
     requires okhttp3;
     requires com.google.gson;
+    requires java.desktop;
 
     opens org.boomer.boomergame to javafx.fxml;
     opens org.boomer.boomergame.screens to javafx.fxml;

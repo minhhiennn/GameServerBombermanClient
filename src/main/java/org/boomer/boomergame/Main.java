@@ -1,11 +1,14 @@
 package org.boomer.boomergame;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import org.boomer.boomergame.core.GameStage;
 import org.boomer.boomergame.helpers.GameConfig;
+import org.boomer.boomergame.helpers.ResourceLoader;
 import org.boomer.boomergame.network.NetworkClient;
 import org.boomer.boomergame.network.core.ClientHelloPacket;
 import org.kordamp.bootstrapfx.BootstrapFX;
@@ -24,18 +27,21 @@ public class Main extends Application {
         stage.setResizable(false);
         stage.show();
 
-        // STEP 1: Create GameStage (no-arg constructor, no dependency)
-        GameStage gameStage = new GameStage();
+        Pane mainMenu = ResourceLoader.loadMainMenu();
+        root.getChildren().add(mainMenu);
 
-        // STEP 2: Create NetworkClient with GameStage as GameStateHandler
-        NetworkClient nc = new NetworkClient(gameStage);
-
-        // STEP 3: Inject NetworkClient into GameStage (setter injection)
-        gameStage.setNetworkClient(nc);
-
-        // STEP 4: Connect and send hello packet
-        nc.connect("localhost", 5056);
-        nc.send(new ClientHelloPacket("1.0", "Player2", 1));
+//        // STEP 1: Create GameStage (no-arg constructor, no dependency)
+//        GameStage gameStage = new GameStage();
+//
+//        // STEP 2: Create NetworkClient with GameStage as GameStateHandler
+//        NetworkClient nc = new NetworkClient(gameStage);
+//
+//        // STEP 3: Inject NetworkClient into GameStage (setter injection)
+//        gameStage.setNetworkClient(nc);
+//
+//        // STEP 4: Connect and send hello packet
+//        nc.connect("localhost", 5056);
+//        nc.send(new ClientHelloPacket("1.0", "Player3", 1));
     }
 
     public static void main(String[] args) {
