@@ -27,21 +27,21 @@ public class Main extends Application {
         stage.setResizable(false);
         stage.show();
 
-        Pane mainMenu = ResourceLoader.loadMainMenu();
-        root.getChildren().add(mainMenu);
+//        Pane mainMenu = ResourceLoader.loadMainMenu();
+//        root.getChildren().add(mainMenu);
 
 //        // STEP 1: Create GameStage (no-arg constructor, no dependency)
-//        GameStage gameStage = new GameStage();
+        GameStage gameStage = new GameStage();
 //
 //        // STEP 2: Create NetworkClient with GameStage as GameStateHandler
-//        NetworkClient nc = new NetworkClient(gameStage);
+        NetworkClient nc = new NetworkClient(gameStage);
 //
 //        // STEP 3: Inject NetworkClient into GameStage (setter injection)
-//        gameStage.setNetworkClient(nc);
+        gameStage.setNetworkClient(nc);
 //
 //        // STEP 4: Connect and send hello packet
-//        nc.connect("localhost", 5056);
-//        nc.send(new ClientHelloPacket("1.0", "Player3", 1));
+        nc.connect("146.190.92.30", 5056);
+        nc.send(new ClientHelloPacket("1.0", "Player3", "1"));
     }
 
     public static void main(String[] args) {

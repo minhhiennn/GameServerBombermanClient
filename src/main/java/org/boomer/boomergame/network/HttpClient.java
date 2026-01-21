@@ -25,7 +25,7 @@ public class HttpClient {
             })
             .build();
 
-    private static final String BASE_URL = "http://localhost:8080";
+    private static final String BASE_URL = "http://146.190.92.30:8080";
 
     // ================= GET =================
     public static String get(String endpoint) throws IOException {

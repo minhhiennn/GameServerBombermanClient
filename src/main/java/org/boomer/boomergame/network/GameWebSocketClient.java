@@ -21,7 +21,7 @@ public class GameWebSocketClient extends WebSocketListener {
     }
 
     private static final String WS_URL =
-            "ws://localhost:8080/ws/game?username=";
+            "ws://146.190.92.30:8080/ws/game?username=";
 
     private final OkHttpClient client = new OkHttpClient();
     private WebSocket webSocket;
